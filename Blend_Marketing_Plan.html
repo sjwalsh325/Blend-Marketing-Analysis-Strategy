@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blend — Marketing &amp; Growth Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E2A45; --ink-2:#16395B; --slate:#3B5A74; --muted:#6E8095;
+    --paper:#F6F4EF; --white:#ffffff; --line:#E5E2DB;
+    --orange:#E8743A; --orange-2:#F2994A; --orange-deep:#CF5A26;
+    --blue:#2E78A8; --green:#2E7D4F; --red:#C0492F; --amber:#C98A22;
+    --shadow:0 1px 2px rgba(14,42,69,.05), 0 12px 30px -16px rgba(14,42,69,.18);
+    --maxw:880px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:16px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:"Space Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums;}
+  h1,h2,h3,h4{font-family:"Archivo",sans-serif; color:var(--ink); margin:0; line-height:1.12; letter-spacing:-.01em;}
+  a{color:var(--orange-deep); text-decoration:none;}
+  p{margin:0 0 14px;}
+
+  /* scroll progress */
+  #progress{position:fixed; top:0; left:0; height:3px; width:0%; z-index:60;
+    background:linear-gradient(90deg,var(--orange-2),var(--orange-deep));}
+
+  /* layout */
+  .shell{display:flex; min-height:100vh;}
+  .nav{position:sticky; top:0; align-self:flex-start; height:100vh; width:264px; flex:0 0 264px;
+    background:var(--ink); color:#cdd8e2; padding:30px 22px 24px; overflow:auto;}
+  .nav .brand{display:flex; align-items:center; gap:11px; margin-bottom:6px;}
+  .dial{width:30px; height:30px; flex:0 0 30px;}
+  .nav .bword{font-family:"Archivo"; font-weight:800; letter-spacing:.16em; color:#fff; font-size:18px;}
+  .nav .btag{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#7e93a8; margin:2px 0 26px 41px;}
+  .nav ol{list-style:none; margin:0; padding:0; counter-reset:s;}
+  .nav li a{display:flex; gap:11px; align-items:baseline; padding:8px 10px; border-radius:8px;
+    color:#aebbc9; font-size:13.5px; line-height:1.3; transition:background .18s,color .18s; counter-increment:s;}
+  .nav li a::before{content:counter(s,decimal-leading-zero); font-family:"Space Mono"; font-size:11px;
+    color:#62788e; flex:0 0 auto;}
+  .nav li a:hover{background:rgba(255,255,255,.06); color:#fff;}
+  .nav li a.active{background:linear-gradient(90deg,rgba(232,116,58,.22),rgba(232,116,58,.04)); color:#fff;
+    box-shadow:inset 2px 0 0 var(--orange);}
+  .nav li a.active::before{color:var(--orange-2);}
+  .nav .navfoot{margin-top:24px; padding-top:16px; border-top:1px solid rgba(255,255,255,.1);
+    font-size:11px; color:#6c8298; line-height:1.5;}
+
+  .content{flex:1 1 auto; min-width:0;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 40px;}
+
+  /* hero */
+  .hero{background:
+      radial-gradient(120% 130% at 88% -10%, rgba(232,116,58,.20), transparent 46%),
+      radial-gradient(90% 120% at 0% 0%, rgba(46,120,168,.16), transparent 50%),
+      linear-gradient(180deg,#0c2640,#102e4c);
+    color:#eaf1f7; padding:64px 0 56px; position:relative; overflow:hidden;}
+  .hero .wrap{position:relative; z-index:2;}
+  .eyebrow{font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--orange-2); font-weight:600;}
+  .hero h1{color:#fff; font-size:clamp(32px,5vw,52px); font-weight:800; margin:14px 0 12px; letter-spacing:-.02em;}
+  .hero .lede{font-size:18px; color:#bcccda; max-width:620px; margin-bottom:8px;}
+  .hero .ringmark{position:absolute; right:-60px; top:-40px; width:380px; height:380px; opacity:.85; z-index:1;}
+  @media(max-width:980px){.hero .ringmark{display:none;}}
+
+  /* scoreboard */
+  .scoreboard{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:34px;}
+  .tile{background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.13); border-radius:14px;
+    padding:18px 18px 16px; backdrop-filter:blur(2px);}
+  .tile .tl{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#8ba0b4; margin-bottom:8px;}
+  .tile .tv{font-family:"Space Mono"; font-weight:700; font-size:30px; color:#fff; line-height:1; letter-spacing:-.01em;}
+  .tile .tv small{font-size:15px; color:var(--orange-2); font-weight:700;}
+  .tile .ts{font-size:12.5px; color:#9fb1c2; margin-top:8px;}
+  .tile.accent{background:linear-gradient(160deg,rgba(232,116,58,.9),rgba(207,90,38,.92)); border-color:transparent;}
+  .tile.accent .tl{color:#ffe3d2;} .tile.accent .tv{color:#fff;} .tile.accent .tv small{color:#fff;}
+  .tile.accent .ts{color:#ffe9dd;}
+
+  /* sections */
+  .section{padding:54px 0; border-bottom:1px solid var(--line);}
+  .section:last-of-type{border-bottom:none;}
+  .sec-head{margin-bottom:22px;}
+  .sec-head .eyebrow{color:var(--orange-deep);}
+  .sec-head h2{font-size:clamp(24px,3.4vw,32px); font-weight:700; margin:8px 0 0;}
+  .sec-head .sub{color:var(--slate); font-size:17px; margin-top:10px; max-width:640px;}
+  h3.subhead{font-size:19px; font-weight:700; color:var(--ink-2); margin:26px 0 10px;}
+  .lead-in{font-size:17px; color:var(--slate);}
+
+  /* reveal */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:none;}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}}
+
+  /* stat strip */
+  .statstrip{display:grid; grid-template-columns:repeat(auto-fit,minmax(132px,1fr)); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin:6px 0 4px;}
+  .statstrip .cell{background:var(--white); padding:16px 16px 14px;}
+  .statstrip .v{font-family:"Space Mono"; font-weight:700; font-size:22px; color:var(--ink);}
+  .statstrip .v.bad{color:var(--red);} .statstrip .v.good{color:var(--green);}
+  .statstrip .k{font-size:12px; color:var(--muted); margin-top:5px; line-height:1.35;}
+
+  /* cards */
+  .card{background:var(--white); border:1px solid var(--line); border-radius:16px; padding:22px 24px; box-shadow:var(--shadow);}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr;}}
+
+  /* callout */
+  .callout{border-left:5px solid var(--orange); background:#fff; border-radius:0 14px 14px 0;
+    padding:18px 22px; margin:20px 0; box-shadow:var(--shadow);}
+  .callout.navy{border-left-color:var(--blue);}
+  .callout.green{border-left-color:var(--green);}
+  .callout .ct{font-family:"Archivo"; font-weight:700; font-size:13px; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--orange-deep); margin-bottom:6px;}
+  .callout.navy .ct{color:var(--blue);} .callout.green .ct{color:var(--green);}
+  .callout p{margin:0; font-size:15.5px; color:var(--ink-2);}
+
+  /* bar comparison (engagement) */
+  .barrow{display:grid; grid-template-columns:118px 1fr; gap:14px; align-items:center; margin:10px 0;}
+  .barrow .lab{font-size:13.5px; font-weight:600; color:var(--ink-2); text-align:right;}
+  .bartrack{background:#eef1f4; border-radius:8px; height:30px; position:relative; overflow:hidden;}
+  .barfill{height:100%; border-radius:8px; display:flex; align-items:center; padding:0 10px;
+    font-family:"Space Mono"; font-weight:700; font-size:13px; color:#fff;
+    transition:width 1s cubic-bezier(.22,1,.36,1);}
+  .barrow .meta{font-size:12px; color:var(--muted); margin-left:8px; white-space:nowrap;}
+  .b-org{background:linear-gradient(90deg,#2E78A8,#1f5e86);}
+  .b-ref{background:linear-gradient(90deg,#3f8f6a,#2E7D4F);}
+  .b-paid{background:linear-gradient(90deg,#E8743A,#CF5A26);}
+  .b-dir{background:linear-gradient(90deg,#8aa0b3,#6e8398);}
+
+  /* chips */
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 2px;}
+  .chip{font-family:"Space Mono"; font-size:12.5px; background:#fbeee7; color:var(--orange-deep);
+    border:1px solid #f3d7c6; border-radius:999px; padding:5px 12px;}
+  .chip s{opacity:.7;}
+
+  /* markets */
+  .markets{display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:10px; margin-top:6px;}
+  .mk{background:var(--white); border:1px solid var(--line); border-radius:12px; padding:13px 14px;}
+  .mk .nm{font-size:13px; font-weight:600; color:var(--ink-2);}
+  .mk .ss{font-family:"Space Mono"; font-weight:700; font-size:18px; color:var(--blue); margin-top:3px;}
+  .mk .bar{height:5px; border-radius:4px; background:linear-gradient(90deg,#2E78A8,#9cc1da); margin-top:8px;}
+
+  /* ===== Economics Explorer ===== */
+  .explorer{background:linear-gradient(165deg,#0d2740,#13355a); border-radius:20px; color:#e8f0f7;
+    padding:26px; box-shadow:0 24px 60px -28px rgba(14,42,69,.6); position:relative; overflow:hidden;}
+  .explorer h3.subhead{color:#fff; margin-top:0;}
+  .exp-grid{display:grid; grid-template-columns:1fr 1.05fr; gap:26px;}
+  @media(max-width:820px){.exp-grid{grid-template-columns:1fr;}}
+  .ctrls .grp{margin-bottom:16px;}
+  .ctrls .grp-h{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--orange-2);
+    font-weight:600; margin:6px 0 10px; padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,.12);}
+  .sld{margin-bottom:14px;}
+  .sld .row{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;}
+  .sld label{font-size:13.5px; color:#c7d6e3;}
+  .sld .val{font-family:"Space Mono"; font-weight:700; font-size:15px; color:#fff;}
+  input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:5px; border-radius:6px;
+    background:rgba(255,255,255,.18); outline:none;}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; appearance:none; width:18px; height:18px;
+    border-radius:50%; background:var(--orange); cursor:pointer; border:3px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.3);}
+  input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:var(--orange);
+    cursor:pointer; border:3px solid #fff;}
+  input[type=range]:focus-visible{box-shadow:0 0 0 3px rgba(242,153,74,.5);}
+
+  /* funnel */
+  .funnel{margin-bottom:14px;}
+  .fstep{margin-bottom:9px;}
+  .fstep .fb{height:42px; border-radius:10px; display:flex; align-items:center; justify-content:space-between;
+    padding:0 14px; transition:width .55s cubic-bezier(.22,1,.36,1); min-width:120px;}
+  .fstep .fn{font-size:12.5px; color:#fff; font-weight:600; letter-spacing:.01em;}
+  .fstep .fv{font-family:"Space Mono"; font-weight:700; font-size:17px; color:#fff;}
+  .fstep .conv{font-size:11px; color:#8ea4b8; margin:3px 0 0 2px;}
+  .f1{background:linear-gradient(90deg,#2E78A8,#235f86);}
+  .f2{background:linear-gradient(90deg,#3a83a0,#2E78A8);}
+  .f3{background:linear-gradient(90deg,#E8743A,#cf5a26);}
+  .f4{background:linear-gradient(90deg,#F2994A,#E8743A); box-shadow:0 0 0 2px rgba(242,153,74,.35);}
+
+  .verdict{border-radius:14px; padding:16px 18px; margin-top:4px; border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.05);}
+  .verdict .vbadge{display:inline-flex; align-items:center; gap:8px; font-family:"Archivo"; font-weight:700;
+    font-size:13px; letter-spacing:.04em; text-transform:uppercase; padding:5px 12px; border-radius:999px;}
+  .vbadge.ok{background:rgba(46,125,79,.22); color:#7fe0a6; border:1px solid rgba(46,125,79,.5);}
+  .vbadge.no{background:rgba(192,73,47,.2); color:#f5a08e; border:1px solid rgba(192,73,47,.5);}
+  .verdict .vline{font-size:14px; color:#cddae6; margin-top:10px;}
+  .verdict .vline b{color:#fff;}
+  .outpair{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0 2px;}
+  .outbox{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:12px 14px;}
+  .outbox .ol{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#90a6ba;}
+  .outbox .ov{font-family:"Space Mono"; font-weight:700; font-size:22px; color:#fff; margin-top:4px;}
+  .hint{font-size:12.5px; color:#92a8bc; margin-top:14px; line-height:1.5;}
+
+  /* channels accordion */
+  .acc{border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-bottom:10px; background:var(--white);}
+  .acc summary{list-style:none; cursor:pointer; padding:16px 20px; display:flex; align-items:center; gap:14px;
+    transition:background .18s;}
+  .acc summary::-webkit-details-marker{display:none;}
+  .acc summary:hover{background:#faf8f4;}
+  .acc .ic{width:34px; height:34px; flex:0 0 34px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    background:#fbeee7; color:var(--orange-deep); font-family:"Archivo"; font-weight:800; font-size:14px;}
+  .acc .ttl{font-family:"Archivo"; font-weight:700; font-size:16px; color:var(--ink);}
+  .acc .role{font-size:13px; color:var(--muted); margin-top:1px;}
+  .acc .chev{margin-left:auto; color:var(--muted); transition:transform .25s; font-size:18px;}
+  .acc[open] .chev{transform:rotate(90deg);}
+  .acc[open] summary{background:#faf8f4; border-bottom:1px solid var(--line);}
+  .acc .body{padding:6px 20px 20px 68px;}
+  .acc .body .job{font-size:14px; color:var(--slate); margin:12px 0 12px; font-style:italic;}
+  .acc ul{margin:0; padding-left:18px;}
+  .acc li{font-size:14.5px; margin-bottom:7px; color:var(--ink-2);}
+  .acc .note{margin-top:12px; font-size:13px; color:var(--muted); background:#f6f7f9; border-radius:10px; padding:10px 13px;}
+  @media(max-width:560px){.acc .body{padding-left:20px;}}
+
+  /* budget */
+  .budgetbar{display:flex; height:54px; border-radius:14px; overflow:hidden; margin:8px 0 18px; box-shadow:var(--shadow);}
+  .budgetbar .seg{display:flex; flex-direction:column; justify-content:center; padding:0 14px; color:#fff;}
+  .budgetbar .seg .sp{font-family:"Space Mono"; font-weight:700; font-size:15px;}
+  .budgetbar .seg .sl{font-size:11px; opacity:.92;}
+  .bseg-1{background:linear-gradient(135deg,#E8743A,#cf5a26);}
+  .bseg-2{background:linear-gradient(135deg,#2E78A8,#235f86);}
+  .bseg-3{background:linear-gradient(135deg,#3f8f6a,#2E7D4F);}
+  .bseg-4{background:linear-gradient(135deg,#8aa0b3,#6e8398);}
+  .budgetlist{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px;}
+  .bli{display:flex; gap:11px; align-items:flex-start;}
+  .bdot{width:12px; height:12px; border-radius:4px; flex:0 0 12px; margin-top:5px;}
+  .bli .bt{font-size:14px; font-weight:600; color:var(--ink-2);}
+  .bli .bd{font-size:12.5px; color:var(--muted);}
+
+  /* roadmap timeline */
+  .timeline{position:relative; margin-top:8px; padding-left:8px;}
+  .ph{position:relative; padding:0 0 26px 34px; border-left:2px solid var(--line);}
+  .ph:last-child{border-left-color:transparent;}
+  .ph .dot{position:absolute; left:-9px; top:0; width:16px; height:16px; border-radius:50%;
+    background:var(--white); border:3px solid var(--orange);}
+  .ph.p0 .dot{border-color:var(--blue);} .ph.p3 .dot{background:var(--orange); border-color:var(--orange);}
+  .ph .when{font-family:"Space Mono"; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--orange-deep); font-weight:700;}
+  .ph .pt{font-family:"Archivo"; font-weight:700; font-size:17px; color:var(--ink); margin:2px 0 6px;}
+  .ph ul{margin:0 0 8px; padding-left:18px;}
+  .ph li{font-size:14px; margin-bottom:5px; color:var(--ink-2);}
+  .ph .tgt{font-size:13px; color:var(--slate); background:#f6f7f9; border-radius:9px; padding:8px 12px; display:inline-block;}
+  .ph .tgt b{color:var(--ink);}
+
+  /* execution cards */
+  .exec{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:6px;}
+  @media(max-width:820px){.exec{grid-template-columns:1fr;}}
+  .ex{background:var(--white); border:1px solid var(--line); border-radius:16px; padding:18px 18px 16px; position:relative;}
+  .ex.rec{border-color:var(--orange); box-shadow:0 0 0 1px var(--orange), var(--shadow);}
+  .ex .tag{position:absolute; top:-11px; left:16px; background:var(--orange); color:#fff; font-size:10.5px;
+    font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:999px;}
+  .ex .exh{font-family:"Archivo"; font-weight:700; font-size:15px; color:var(--ink); margin-bottom:10px;}
+  .ex .lbl{font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; margin:10px 0 4px;}
+  .ex .lbl.up{color:var(--green);} .ex .lbl.dn{color:var(--red);}
+  .ex p{font-size:13px; color:var(--ink-2); margin:0;}
+
+  /* risks */
+  .risk{display:flex; gap:14px; padding:15px 0; border-bottom:1px solid var(--line);}
+  .risk:last-child{border-bottom:none;}
+  .sev{flex:0 0 auto; align-self:flex-start; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    padding:4px 9px; border-radius:7px; margin-top:2px;}
+  .sev.hi{background:#fbe4df; color:var(--red);} .sev.md{background:#fbf0d8; color:var(--amber);}
+  .risk .rt{font-weight:600; color:var(--ink); font-size:15px;}
+  .risk .rd{font-size:13.5px; color:var(--slate); margin-top:2px;}
+  .risk .rm{font-size:13.5px; color:var(--ink-2); margin-top:5px;}
+  .risk .rm b{color:var(--green);}
+
+  /* checklist */
+  .checklist{list-style:none; margin:8px 0 0; padding:0;}
+  .checklist li{display:flex; gap:13px; align-items:flex-start; padding:13px 14px; border:1px solid var(--line);
+    border-radius:12px; margin-bottom:9px; background:var(--white); transition:background .2s, border-color .2s;}
+  .checklist input{appearance:none; -webkit-appearance:none; width:21px; height:21px; flex:0 0 21px; margin-top:1px;
+    border:2px solid #c2cdd8; border-radius:6px; cursor:pointer; position:relative; transition:all .18s;}
+  .checklist input:checked{background:var(--green); border-color:var(--green);}
+  .checklist input:checked::after{content:""; position:absolute; left:6px; top:2px; width:5px; height:10px;
+    border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg);}
+  .checklist input:focus-visible{box-shadow:0 0 0 3px rgba(46,125,79,.3);}
+  .checklist .txt{font-size:15px; color:var(--ink-2); padding-top:1px;}
+  .checklist li:has(input:checked){background:#f3f8f4; border-color:#cde6d6;}
+  .checklist li:has(input:checked) .txt{color:var(--muted); text-decoration:line-through;}
+  .cl-counter{font-family:"Space Mono"; font-size:13px; color:var(--muted); margin-top:6px;}
+
+  /* footer */
+  .foot{background:var(--ink); color:#9fb1c2; padding:30px 0 36px;}
+  .foot .wrap{max-width:var(--maxw);}
+  .foot .ft{font-family:"Archivo"; font-weight:700; color:#fff; font-size:14px; letter-spacing:.04em; margin-bottom:8px;}
+  .foot p{font-size:12.5px; color:#8499ab; margin:0 0 8px;}
+  .foot .assume{font-size:12px; color:#7c93a6; font-style:italic; border-top:1px solid rgba(255,255,255,.1);
+    padding-top:14px; margin-top:14px; line-height:1.55;}
+
+  /* mobile nav */
+  .topbar{display:none;}
+  @media(max-width:880px){
+    .nav{display:none;}
+    .shell{flex-direction:column;}
+    .topbar{display:flex; position:sticky; top:0; z-index:50; background:var(--ink); color:#fff;
+      align-items:center; gap:10px; padding:12px 18px;}
+    .topbar .bword{font-family:"Archivo"; font-weight:800; letter-spacing:.16em; font-size:16px;}
+    .topbar select{margin-left:auto; background:#16395B; color:#fff; border:1px solid rgba(255,255,255,.2);
+      border-radius:8px; padding:7px 10px; font-size:13px; font-family:inherit;}
+    .wrap{padding:0 22px;}
+    .scoreboard{grid-template-columns:1fr;}
+    .exp-grid{gap:18px;}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- mobile top bar -->
+<div class="topbar">
+  <svg class="dial" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E78A8"/><stop offset="1" stop-color="#E8743A"/></linearGradient></defs><path d="M14 6 h4 a2 2 0 0 1 2 2 v9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="24" r="9" fill="none" stroke="url(#g0)" stroke-width="4.2"/></svg>
+  <span class="bword">BLEND</span>
+  <select onchange="if(this.value)location.hash=this.value" aria-label="Jump to section">
+    <option value="">Jump to…</option>
+    <option value="#overview">Overview</option>
+    <option value="#problem">Where Blend is today</option>
+    <option value="#signal">The signal in the data</option>
+    <option value="#economics">The economics</option>
+    <option value="#channels">Channel plan</option>
+    <option value="#budget">Budget</option>
+    <option value="#roadmap">90-day roadmap</option>
+    <option value="#execution">Who executes</option>
+    <option value="#risks">Risks</option>
+    <option value="#next">Next steps</option>
+  </select>
+</div>
+
+<div class="shell">
+  <!-- sidebar -->
+  <aside class="nav">
+    <div class="brand">
+      <svg class="dial" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E78A8"/><stop offset="1" stop-color="#F2994A"/></linearGradient></defs><path d="M14 6 h4 a2 2 0 0 1 2 2 v9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="24" r="9" fill="none" stroke="url(#g1)" stroke-width="4.2"/></svg>
+      <span class="bword">BLEND</span>
+    </div>
+    <div class="btag">Marketing &amp; Growth Plan</div>
+    <nav aria-label="Sections">
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#problem">Where Blend is today</a></li>
+        <li><a href="#signal">The signal in the data</a></li>
+        <li><a href="#economics">The economics</a></li>
+        <li><a href="#channels">Channel plan</a></li>
+        <li><a href="#budget">Budget allocation</a></li>
+        <li><a href="#roadmap">90-day roadmap</a></li>
+        <li><a href="#execution">Who executes</a></li>
+        <li><a href="#risks">Risks &amp; flags</a></li>
+        <li><a href="#next">Next steps</a></li>
+      </ol>
+    </nav>
+    <div class="navfoot">Confidential — prepared for Blend leadership · June 2026 · Draft for discussion</div>
+  </aside>
+
+  <main class="content">
+    <!-- HERO -->
+    <header class="hero" id="overview">
+      <svg class="ringmark" viewBox="0 0 380 380" aria-hidden="true">
+        <defs><linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E78A8"/><stop offset=".55" stop-color="#E8743A"/><stop offset="1" stop-color="#F2994A"/></linearGradient></defs>
+        <circle cx="190" cy="190" r="150" fill="none" stroke="url(#ring)" stroke-width="26" stroke-linecap="round" stroke-dasharray="700 1000" transform="rotate(-90 190 190)"/>
+        <circle cx="190" cy="190" r="110" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2"/>
+      </svg>
+      <div class="wrap">
+        <div class="eyebrow">Performance · Mental Wellness · Youth Sport</div>
+        <h1>A capital-efficient engine to grow student-athlete enrolments</h1>
+        <p class="lede">Blend has the right offer and strong word-of-mouth credibility. The first paid campaign is leaking money. This plan fixes the measurement, rebuilds paid around parent intent, adds the channels that suit a trust-based service, and uses AI to keep it lean enough for a small business to run.</p>
+        <div class="scoreboard">
+          <div class="tile">
+            <div class="tl">The goal</div>
+            <div class="tv">3&ndash;5<small> /mo</small></div>
+            <div class="ts">New enrolled student-athletes</div>
+          </div>
+          <div class="tile">
+            <div class="tl">The budget</div>
+            <div class="tv"><small>$</small>3,000<small> /mo</small></div>
+            <div class="ts">Media spend — held constant</div>
+          </div>
+          <div class="tile accent">
+            <div class="tl">The make-or-break number</div>
+            <div class="tv">&lt;<small>$</small>1,000</div>
+            <div class="ts">Cost per enrolment · today it's several times this</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- PROBLEM -->
+    <section class="section" id="problem"><div class="wrap reveal">
+      <div class="sec-head">
+        <div class="eyebrow">01 — The starting point</div>
+        <h2>Where Blend is today</h2>
+        <p class="sub">The agency-run Google campaign has been live ~7 weeks. The volume is fine; the efficiency is not.</p>
+      </div>
+
+      <div class="statstrip">
+        <div class="cell"><div class="v">~$4,896</div><div class="k">Spend (period) ≈ $3K/mo once ramped</div></div>
+        <div class="cell"><div class="v">2,163</div><div class="k">Clicks · 130k impressions</div></div>
+        <div class="cell"><div class="v bad">1.66%</div><div class="k">Click-through rate — weak</div></div>
+        <div class="cell"><div class="v">$2.26</div><div class="k">Cost per click — acceptable</div></div>
+        <div class="cell"><div class="v bad">3 / 1</div><div class="k">Reported leads / actual enrolments</div></div>
+      </div>
+
+      <h3 class="subhead">Problem 1 — the wrong campaign type is eating the budget</h3>
+      <p class="lead-in">Around 80% of spend went to a <b>Performance Max</b> campaign ($3,917 for 2 conversions). The small, focused search campaign ($979) ran at a 5.2% click-through rate — more than triple PMax — and still converted. PMax is built for high-volume e-commerce; without strong conversion data it guesses. The search-query report proves the waste:</p>
+      <div class="chips">
+        <span class="chip">athlete ai app</span>
+        <span class="chip">basketball schools near me</span>
+        <span class="chip">coachup</span>
+        <span class="chip">how do you get faster</span>
+        <span class="chip">zac hojnacki</span>
+        <span class="chip">private coaches for track</span>
+      </div>
+      <p style="font-size:14px;color:var(--muted);margin-top:10px;">Real terms Blend paid for. That's the wrong tool for a premium, considered service — not a tuning issue.</p>
+
+      <h3 class="subhead">Problem 2 — we can't fully trust the data</h3>
+      <p class="lead-in">Three reported conversions across the whole period means tracking is almost certainly incomplete — the GA4 / Google Ads integration and Calendly / form tracking are unvalidated. If we can't see which clicks become leads and which leads become consults, we're optimising blind. This is the first thing to fix.</p>
+    </div></section>
+
+    <!-- SIGNAL -->
+    <section class="section" id="signal"><div class="wrap reveal">
+      <div class="sec-head">
+        <div class="eyebrow">02 — The opportunity hiding in plain sight</div>
+        <h2>The signal in the data</h2>
+        <p class="sub">People who find Blend on purpose engage dramatically harder than people who click an ad. The offer works — the targeting doesn't.</p>
+      </div>
+
+      <h3 class="subhead">Engagement by channel</h3>
+      <div id="engbars">
+        <div class="barrow"><div class="lab">Organic Search</div><div style="display:flex;align-items:center;"><div class="bartrack"><div class="barfill b-org" data-w="64.6" style="width:0">64.6%</div></div><span class="meta">147 sessions · 4m 49s</span></div></div>
+        <div class="barrow"><div class="lab">Referral</div><div style="display:flex;align-items:center;"><div class="bartrack"><div class="barfill b-ref" data-w="45" style="width:0">45.0%</div></div><span class="meta">60 sessions · 3m 30s</span></div></div>
+        <div class="barrow"><div class="lab">Paid Search</div><div style="display:flex;align-items:center;"><div class="bartrack"><div class="barfill b-paid" data-w="32.7" style="width:0">32.7%</div></div><span class="meta">1,853 sessions · 1m 37s</span></div></div>
+        <div class="barrow"><div class="lab">Direct</div><div style="display:flex;align-items:center;"><div class="bartrack"><div class="barfill b-dir" data-w="11.8" style="width:0">11.8%</div></div><span class="meta">626 sessions · 0m 48s</span></div></div>
+      </div>
+
+      <div class="callout green">
+        <div class="ct">Why this matters</div>
+        <p>Organic and referral visitors stay roughly three times longer and engage twice as hard as ad clicks. That's strong evidence the offer is compelling to the right person. The job isn't to fix the product — it's to put the right message in front of the right parent, stop paying for the wrong clicks, and build the channels where the long-term value sits: organic and referral.</p>
+      </div>
+
+      <h3 class="subhead">Where the demand is concentrated</h3>
+      <p class="lead-in">Traffic clusters in five states. Arizona is home base; Texas and California are large youth-sport markets — and these overlap with the Perfect Game and Pioneer/Surf partnership conversations.</p>
+      <div class="markets">
+        <div class="mk"><div class="nm">Texas</div><div class="ss">641</div><div class="bar" style="width:100%"></div></div>
+        <div class="mk"><div class="nm">California</div><div class="ss">552</div><div class="bar" style="width:86%"></div></div>
+        <div class="mk"><div class="nm">Arizona</div><div class="ss">347</div><div class="bar" style="width:54%"></div></div>
+        <div class="mk"><div class="nm">New York</div><div class="ss">218</div><div class="bar" style="width:34%"></div></div>
+        <div class="mk"><div class="nm">Connecticut</div><div class="ss">123</div><div class="bar" style="width:19%"></div></div>
+      </div>
+    </div></section>
+
+    <!-- ECONOMICS -->
+    <section class="section" id="economics"><div class="wrap reveal">
+      <div class="sec-head">
+        <div class="eyebrow">03 — The number that governs everything</div>
+        <h2>The economics — make the maths work</h2>
+        <p class="sub">To hit 3–5 enrolments on $3,000, cost-per-enrolment has to stay below roughly $600–$1,000. Drag the assumptions and watch where the funnel lands.</p>
+      </div>
+
+      <div class="explorer">
+        <h3 class="subhead">Economics Explorer</h3>
+        <div class="exp-grid">
+          <!-- controls -->
+          <div class="ctrls">
+            <div class="grp">
+              <div class="grp-h">What a client is worth</div>
+              <div class="sld"><div class="row"><label>Weekly fee</label><span class="val" id="v_fee">$150</span></div><input type="range" id="fee" min="100" max="250" step="5" value="150"></div>
+              <div class="sld"><div class="row"><label>Average tenure</label><span class="val" id="v_ten">18 weeks</span></div><input type="range" id="ten" min="8" max="40" step="1" value="18"></div>
+              <div class="sld"><div class="row"><label>Target LTV : CAC</label><span class="val" id="v_ratio">3.0×</span></div><input type="range" id="ratio" min="2" max="5" step="0.5" value="3"></div>
+            </div>
+            <div class="grp">
+              <div class="grp-h">What the budget can deliver</div>
+              <div class="sld"><div class="row"><label>Monthly media budget</label><span class="val" id="v_bud">$3,000</span></div><input type="range" id="bud" min="1000" max="6000" step="250" value="3000"></div>
+              <div class="sld"><div class="row"><label>Cost per click</label><span class="val" id="v_cpc">$2.26</span></div><input type="range" id="cpc" min="1" max="5" step="0.05" value="2.26"></div>
+              <div class="sld"><div class="row"><label>Visit → lead</label><span class="val" id="v_vl">1.5%</span></div><input type="range" id="vl" min="0.5" max="5" step="0.1" value="1.5"></div>
+              <div class="sld"><div class="row"><label>Lead → consult</label><span class="val" id="v_lc">50%</span></div><input type="range" id="lc" min="20" max="80" step="5" value="50"></div>
+              <div class="sld"><div class="row"><label>Consult → enrol</label><span class="val" id="v_ce">40%</span></div><input type="range" id="ce" min="15" max="70" step="5" value="40"></div>
+            </div>
+          </div>
+
+          <!-- outputs -->
+          <div class="outputs">
+            <div class="funnel">
+              <div class="fstep"><div class="fb f1" id="bar_v"><span class="fn">Ad clicks / visits</span><span class="fv" id="o_v">0</span></div></div>
+              <div class="fstep"><div class="fb f2" id="bar_l"><span class="fn">Leads</span><span class="fv" id="o_l">0</span></div><div class="conv" id="c_l"></div></div>
+              <div class="fstep"><div class="fb f3" id="bar_c"><span class="fn">Booked consults</span><span class="fv" id="o_c">0</span></div><div class="conv" id="c_c"></div></div>
+              <div class="fstep"><div class="fb f4" id="bar_e"><span class="fn">Enrolments</span><span class="fv" id="o_e">0</span></div><div class="conv" id="c_e"></div></div>
+            </div>
+
+            <div class="outpair">
+              <div class="outbox"><div class="ol">Gross LTV / client</div><div class="ov" id="o_ltv">$0</div></div>
+              <div class="outbox"><div class="ol">Sustainable CAC ceiling</div><div class="ov" id="o_cac">$0</div></div>
+            </div>
+
+            <div class="verdict" id="verdict">
+              <span class="vbadge ok" id="vbadge">— </span>
+              <div class="vline" id="vline"></div>
+            </div>
+            <div class="hint">Defaults mirror the plan: ~4 enrolments at roughly $750 each, comfortably under a $900 ceiling. Push tenure down or CPC up and watch the verdict flip — that's the live stress-test of whether paid alone can carry the goal.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="ct">The throughline</div>
+        <p>Every number above depends on one thing the campaign doesn't yet have: a landing page built to convert a parent, fed by tightly targeted traffic, with every step tracked. Fix that and the model is realistic. Leave it broken and no amount of spend works. This is the single highest-leverage fix in the plan.</p>
+      </div>
+    </div></section>
+
+    <!-- CHANNELS -->
+    <section class="section" id="channels"><div class="wrap reveal">
+      <div class="sec-head">
+        <div class="eyebrow">04 — Six jobs, sequenced</div>
+        <h2>The channel plan</h2>
+        <p class="sub">Foundation and paid first; owned channels layered in as the engine stabilises. Tap each to expand.</p>
+      </div>
+
+      <details class="acc" open>
+        <summary><span class="ic">0</span><span><span class="ttl">Foundation</span><span class="role">Tracking · landing page · account ownership</span></span><span class="chev">›</span></summary>
+        <div class="body">
+          <div class="job">Not a channel — but nothing works without it.</div>
+          <ul>
+            <li>Validate all conversion tracking in GA4 and Google Ads — forms, calls and consult bookings firing reliably end-to-end.</li>
+            <li>Confirm Blend directly owns its Google Ads account and Meta Business Manager (not the agency). Non-negotiable.</li>
+            <li>Build one focused landing page for the $150/week offer — outcome-led headline, social proof, short form, easy booking.</li>
+            <li>Stand up a simple weekly dashboard: spend, clicks, CPC, leads, consults, enrolments, CPA by channel.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="ic">1</span><span><span class="ttl">Paid Search (Google)</span><span class="role">Capture active intent</span></span><span class="chev">›</span></summary>
+        <div class="body">
+          <div class="job">Catch parents already searching. Highest intent, finite pool — so precision over volume.</div>
+          <ul>
+            <li>Retire / heavily constrain Performance Max; move to standard Search with exact &amp; phrase match.</li>
+            <li>Target parent-intent terms: <i>mental performance coach for athletes, sports psychology for kids, youth athlete confidence coaching</i>.</li>
+            <li>Build an aggressive negative-keyword list immediately — strip the app, schools, recruiting and name queries.</li>
+            <li>Geo-target proven markets first (AZ, TX, CA), then test NY/CT. Point every ad at the matching landing page.</li>
+          </ul>
+          <div class="note"><b>Healthcare note:</b> keep paid copy on the performance / confidence / mindset side; reserve clinical terms for organic content.</div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="ic">2</span><span><span class="ttl">Paid Social (Meta)</span><span class="role">Create demand — the missing channel</span></span><span class="chev">›</span></summary>
+        <div class="body">
+          <div class="job">Reach the far larger group of parents who fit the profile but aren't searching yet. Best-suited channel for a trust-based, parent-led decision — and currently absent.</div>
+          <ul>
+            <li>Facebook / Instagram targeting parents of youth athletes by age, geography and sport interest.</li>
+            <li>Lead with credibility content — founder videos, athlete outcomes, parent education — not hard-sell ads.</li>
+            <li>Run a retargeting layer: page visitors and content engagers see a follow-up. Usually the cheapest conversions in the mix.</li>
+            <li>Test lead forms vs. landing-page traffic to find the cheaper qualified lead.</li>
+          </ul>
+          <div class="note"><b>Healthcare note:</b> Meta is stricter on mental-health targeting — frame around performance, resilience and parenting the young athlete. Paid on the adjacent, organic on the restricted.</div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="ic">3</span><span><span class="ttl">Organic &amp; Content (SEO)</span><span class="role">Lower CAC over time</span></span><span class="chev">›</span></summary>
+        <div class="body">
+          <div class="job">Durable, compounding visibility that doesn't cost per click — and the credibility content that powers social, email and the partnership pitch.</div>
+          <ul>
+            <li>Publish against long-tail terms: <i>sports anxiety help, help for youth athlete anxiety</i>, confidence and performance-under-pressure topics.</li>
+            <li>Two tracks — one for parents, one for athletes — since they search and decide differently.</li>
+            <li>This is where the clinically-credible, restricted vocabulary lives — SEO faces none of the ad-platform limits.</li>
+            <li>Use AI to draft at volume; a human reviews and approves before publishing. Site health is already strong (92%).</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="ic">4</span><span><span class="ttl">Email &amp; Nurture</span><span class="role">Convert the slow yes</span></span><span class="chev">›</span></summary>
+        <div class="body">
+          <div class="job">Most parents won't enrol on first contact. Email turns one ad click into a months-long relationship at near-zero marginal cost.</div>
+          <ul>
+            <li>Capture every lead into a simple email tool with an automated welcome / nurture sequence.</li>
+            <li>Offer a genuine lead-magnet (e.g. a parent guide to supporting a young athlete's mindset) to grow the list beyond today's ready buyers.</li>
+            <li>A light monthly newsletter keeps Blend top-of-mind with prospects, past enquiries and current families.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="ic">5</span><span><span class="ttl">Referral &amp; Relationship</span><span class="role">Blend's cheapest channel</span></span><span class="chev">›</span></summary>
+        <div class="body">
+          <div class="job">How Blend has grown to date — lowest cost, highest trust. It deserves to be a deliberate programme, not an accident.</div>
+          <ul>
+            <li>Formalise a referral offer for current families and alumni — a structured incentive for introductions that convert.</li>
+            <li>Build light referral pathways with aligned clubs, coaches and trainers in core markets.</li>
+            <li>Capture testimonials and outcome stories systematically — they feed every other channel and the partnership pitch.</li>
+          </ul>
+          <div class="note"><b>Partnership funnel support:</b> the same landing pages, content and tracking should be reusable as co-branded funnels, so Perfect Game / Pioneer-Surf flow converts without rebuilding.</div>
+        </div>
+      </details>
+    </div></section>
+
+    <!-- BUDGET -->
+    <section class="section" id="budget"><div class="wrap reveal">
+      <div class="sec-head">
+        <div class="eyebrow">05 — $3,000, allocated</div>
+        <h2>Budget allocation</h2>
+        <p class="sub">Steady-state monthly media split (from ~Month 2), once ownership is confirmed and tracking is fixed.</p>
+      </div>
+
+      <div class="budgetbar">
+        <div class="seg bseg-1" style="width:40%"><span class="sp">$1,200</span><span class="sl">Google Search · 40%</span></div>
+        <div class="seg bseg-2" style="width:35%"><span class="sp">$1,050</span><span class="sl">Meta · 35%</span></div>
+        <div class="seg bseg-3" style="width:15%"><span class="sp">$450</span><span class="sl">Retarget · 15%</span></div>
+        <div class="seg bseg-4" style="width:10%"><span class="sp">$300</span><span class="sl">Flex · 10%</span></div>
+      </div>
+
+      <div class="budgetlist">
+        <div class="bli"><span class="bdot" style="background:#E8743A"></span><div><div class="bt">Google Search — $1,200</div><div class="bd">Capture active demand, tightly targeted</div></div></div>
+        <div class="bli"><span class="bdot" style="background:#2E78A8"></span><div><div class="bt">Meta prospecting — $1,050</div><div class="bd">Create demand among parents</div></div></div>
+        <div class="bli"><span class="bdot" style="background:#2E7D4F"></span><div><div class="bt">Retargeting — $450</div><div class="bd">Convert warm visitors cheaply</div></div></div>
+        <div class="bli"><span class="bdot" style="background:#8aa0b3"></span><div><div class="bt">Testing / flex — $300</div><div class="bd">New angles, audiences, creative</div></div></div>
+      </div>
+
+      <div class="callout navy">
+        <div class="ct">Two notes</div>
+        <p><b>Owned channels</b> (organic, email) run mainly on time plus low-cost AI/email tools (~$100–250/mo), not the media budget; referral is paid on results only. <b>Phase 1:</b> while tracking and the landing page are being fixed, hold media slightly lower and weight it to the controlled search campaign — no value pouring full budget through a funnel you can't yet measure.</p>
+      </div>
+    </div></section>
+
+    <!-- ROADMAP -->
+    <section class="section" id="roadmap"><div class="wrap reveal">
+      <div class="sec-head">
+        <div class="eyebrow">06 — A real sequence</div>
+        <h2>90-day roadmap</h2>
+        <p class="sub">Foundation, then rebuild, then optimise, then scale and integrate.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="ph p0">
+          <span class="dot"></span>
+          <div class="when">Phase 0 · Weeks 1–2</div>
+          <div class="pt">Foundation</div>
+          <ul>
+            <li>Confirm Google Ads + Meta Business Manager ownership</li>
+            <li>Validate / rebuild all conversion tracking</li>
+            <li>Build the dedicated landing page · stand up the dashboard</li>
+            <li>Pause Performance Max</li>
+          </ul>
+        </div>
+        <div class="ph p1">
+          <span class="dot"></span>
+          <div class="when">Phase 1 · Months 1–2</div>
+          <div class="pt">Rebuild paid</div>
+          <ul>
+            <li>Launch tight Google Search with negatives + geo-targeting</li>
+            <li>Launch Meta prospecting + retargeting test</li>
+            <li>Establish baseline CPA and funnel rates</li>
+            <li>First AI-assisted content live; email capture on</li>
+          </ul>
+          <div class="tgt"><b>Target:</b> trustworthy data, CPA trending down, 2–3 enrolments</div>
+        </div>
+        <div class="ph p2">
+          <span class="dot"></span>
+          <div class="when">Phase 2 · Months 3–4</div>
+          <div class="pt">Optimise &amp; layer</div>
+          <ul>
+            <li>Double down on the cheapest enrolment source; cut the rest</li>
+            <li>Build the organic content engine and parent lead-magnet</li>
+            <li>Launch the formal referral programme</li>
+          </ul>
+          <div class="tgt"><b>Target:</b> CPA under $1,000 and falling, consistent 3–4 enrolments</div>
+        </div>
+        <div class="ph p3">
+          <span class="dot"></span>
+          <div class="when">Phase 3 · Months 5–6+</div>
+          <div class="pt">Scale &amp; integrate</div>
+          <ul>
+            <li>Scale winning channels; organic begins contributing leads</li>
+            <li>Wire partnership funnels into the same infrastructure</li>
+            <li>Decide whether proven economics justify a bigger budget</li>
+          </ul>
+          <div class="tgt"><b>Target:</b> CPA ~$600–$800, steady 4–5 enrolments, less reliance on paid</div>
+        </div>
+      </div>
+    </div></section>
+
+    <!-- EXECUTION -->
+    <section class="section" id="execution"><div class="wrap reveal">
+      <div class="sec-head">
+        <div class="eyebrow">07 — The commercial choice</div>
+        <h2>Who executes this</h2>
+        <p class="sub">The plan is agnostic about who runs it — but the choice matters commercially.</p>
+      </div>
+      <div class="exec">
+        <div class="ex">
+          <div class="exh">Stay with the agency</div>
+          <div class="lbl up">Strengths</div>
+          <p>Already engaged; owns the existing setup.</p>
+          <div class="lbl dn">Watch-outs</div>
+          <p>Produced the poor PMax result; broad scope, no proven Meta / landing-page execution; cost on top of media.</p>
+        </div>
+        <div class="ex rec">
+          <span class="tag">Lean toward this</span>
+          <div class="exh">Lean, AI-native operator</div>
+          <div class="lbl up">Strengths</div>
+          <p>Builds rather than advises; cheap integrated tooling; understands the paid/organic split for regulated categories.</p>
+          <div class="lbl dn">Watch-outs</div>
+          <p>Verify hands-on ad management and creative output; check capacity.</p>
+        </div>
+        <div class="ex">
+          <div class="exh">Strategy / analytics consultant</div>
+          <div class="lbl up">Strengths</div>
+          <p>Strong measurement and audit thinking.</p>
+          <div class="lbl dn">Watch-outs</div>
+          <p>Appears to be an advisory layer, not an operator — would be additive cost, not a replacement. Confirm first.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="ct">Recommendation</div>
+        <p>Favour the leanest operator who can both build and run — deploy paid, produce creative and landing pages, stand up the dashboard — on a small base plus a performance component tied to qualified consults or enrolments, on a 90-day trial. Before committing to anyone, require a short paid-and-tracked trial so capability is proven on Blend's own funnel, not on a slide. If a partner won't share any outcome risk, that's informative in itself.</p>
+      </div>
+    </div></section>
+
+    <!-- RISKS -->
+    <section class="section" id="risks"><div class="wrap reveal">
+      <div class="sec-head">
+        <div class="eyebrow">08 — Eyes open</div>
+        <h2>Risks &amp; flags</h2>
+      </div>
+      <div class="card">
+        <div class="risk"><span class="sev hi">High</span><div><div class="rt">Account ownership not confirmed</div><div class="rd">If the agency owns Google Ads / Meta, Blend can't switch managers, run Meta, or connect AI tools.</div><div class="rm"><b>Mitigation:</b> confirm in Week 1 — a hard gate before anything else.</div></div></div>
+        <div class="risk"><span class="sev hi">High</span><div><div class="rt">Tracking stays broken</div><div class="rd">Optimising on bad data burns the budget faster.</div><div class="rm"><b>Mitigation:</b> fix and validate before scaling spend.</div></div></div>
+        <div class="risk"><span class="sev md">Medium</span><div><div class="rt">Healthcare ad restrictions</div><div class="rd">Mental-health terms are limited on Google/Meta; non-compliance risks account suspension.</div><div class="rm"><b>Mitigation:</b> performance-led paid copy; clinical terms via organic only.</div></div></div>
+        <div class="risk"><span class="sev hi">High</span><div><div class="rt">Delivery capacity</div><div class="rd">If marketing works, who coaches the new clients? James already carries ~70% of the book.</div><div class="rm"><b>Mitigation:</b> plan coach capacity in parallel — success must not break delivery.</div></div></div>
+        <div class="risk"><span class="sev md">Medium</span><div><div class="rt">Over-reliance on paid</div><div class="rd">Paid CAC alone may never fully reach target for this offer.</div><div class="rm"><b>Mitigation:</b> build organic + referral deliberately; lean on partnerships.</div></div></div>
+        <div class="risk"><span class="sev md">Medium</span><div><div class="rt">Cash runway</div><div class="rd">~$60K reserves leave little margin for error.</div><div class="rm"><b>Mitigation:</b> stage spend, honour kill-switches, protect runway.</div></div></div>
+      </div>
+      <div class="callout navy">
+        <div class="ct">The honest assessment</div>
+        <p>Paid digital at $3,000/month for a $150/week 1:1 service is a tight, achievable-but-not-easy path to 3–5 enrolments. It works with disciplined targeting, a converting funnel and proper measurement. But Blend's structurally cheaper growth lies in referral and partnerships — a single embedded partner deal can outperform months of ad spend. Treat the $3K as buying two things at once: near-term enrolments, and the digital infrastructure that makes the bigger partnership prize convertible.</p>
+      </div>
+    </div></section>
+
+    <!-- NEXT -->
+    <section class="section" id="next"><div class="wrap reveal">
+      <div class="sec-head">
+        <div class="eyebrow">09 — This week</div>
+        <h2>Immediate next steps</h2>
+        <p class="sub">Tick these off — order matters. Steps 1–3 gate everything downstream.</p>
+      </div>
+      <ul class="checklist" id="checklist">
+        <li><input type="checkbox" id="s1"><label for="s1" class="txt">Confirm Blend directly owns its Google Ads account and Meta Business Manager.</label></li>
+        <li><input type="checkbox" id="s2"><label for="s2" class="txt">Pause Performance Max and stop the obvious wasted spend.</label></li>
+        <li><input type="checkbox" id="s3"><label for="s3" class="txt">Validate / rebuild conversion tracking across GA4, Google Ads, calls and bookings.</label></li>
+        <li><input type="checkbox" id="s4"><label for="s4" class="txt">Commission the dedicated landing page for the coaching offer.</label></li>
+        <li><input type="checkbox" id="s5"><label for="s5" class="txt">Decide the execution model (agency / lean operator / hybrid); if changing, run a short paid-and-tracked trial.</label></li>
+        <li><input type="checkbox" id="s6"><label for="s6" class="txt">Stand up the weekly dashboard and set the baseline.</label></li>
+        <li><input type="checkbox" id="s7"><label for="s7" class="txt">Launch the rebuilt Google Search campaign and the first Meta test.</label></li>
+      </ul>
+      <div class="cl-counter" id="clcount">0 of 7 complete</div>
+    </div></section>
+
+    <footer class="foot"><div class="wrap">
+      <div class="ft">BLEND — Marketing &amp; Growth Plan</div>
+      <p>Prepared by Sean Walsh, SPW Consulting (Executive Advisor) · for Blend leadership — James, Jared, Kelsey · June 2026 · Draft for discussion.</p>
+      <p class="assume"><b>Assumptions flagged:</b> LTV figures (tenure, ~3:1 LTV:CAC) and funnel conversion rates are working estimates pending Blend's actual churn, coach-cost and historical conversion data; the $3,000 is treated as media spend with management costed separately; and execution-partner capability (both the lean-operator and analytics-advisor profiles) should be verified via a live trial before any commitment.</p>
+    </div></footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---- scroll progress ----
+  var prog = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max>0 ? (h.scrollTop/max*100) : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // ---- scroll-spy ----
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var map = {};
+  links.forEach(function(a){ var id=a.getAttribute('href').slice(1); map[id]=a; });
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){l.classList.remove('active');});
+        var a = map[e.target.id]; if(a) a.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+  document.querySelectorAll('section[id], header[id]').forEach(function(s){ spy.observe(s); });
+
+  // ---- reveal on scroll ----
+  var rev = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); rev.unobserve(e.target); } });
+  }, {threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(function(el){ rev.observe(el); });
+
+  // ---- animate engagement bars when visible ----
+  var engObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.barfill').forEach(function(b){
+          b.style.width = b.getAttribute('data-w') + '%';
+        });
+        engObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.3});
+  var eng = document.getElementById('engbars'); if(eng) engObs.observe(eng);
+
+  // ---- Economics Explorer ----
+  var ids = ['fee','ten','ratio','bud','cpc','vl','lc','ce'];
+  var el = {}; ids.forEach(function(i){ el[i]=document.getElementById(i); });
+  function $(id){ return document.getElementById(id); }
+  function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+
+  function calc(){
+    var fee=+el.fee.value, ten=+el.ten.value, ratio=+el.ratio.value,
+        bud=+el.bud.value, cpc=+el.cpc.value,
+        vl=+el.vl.value/100, lc=+el.lc.value/100, ce=+el.ce.value/100;
+
+    // labels
+    $('v_fee').textContent = money(fee);
+    $('v_ten').textContent = ten + ' weeks';
+    $('v_ratio').textContent = ratio.toFixed(1) + '\u00D7';
+    $('v_bud').textContent = money(bud);
+    $('v_cpc').textContent = '$' + cpc.toFixed(2);
+    $('v_vl').textContent = (vl*100).toFixed(1) + '%';
+    $('v_lc').textContent = Math.round(lc*100) + '%';
+    $('v_ce').textContent = Math.round(ce*100) + '%';
+
+    // worth
+    var ltv = fee*ten;
+    var cac = ltv/ratio;
+    $('o_ltv').textContent = money(ltv);
+    $('o_cac').textContent = money(cac);
+
+    // funnel
+    var visits = bud/cpc;
+    var leads = visits*vl;
+    var consults = leads*lc;
+    var enrol = consults*ce;
+    var actualCPA = enrol>0 ? bud/enrol : Infinity;
+
+    $('o_v').textContent = Math.round(visits).toLocaleString('en-US');
+    $('o_l').textContent = Math.round(leads).toLocaleString('en-US');
+    $('o_c').textContent = Math.round(consults).toLocaleString('en-US');
+    $('o_e').textContent = (enrol>=10? Math.round(enrol) : enrol.toFixed(1));
+
+    $('c_l').textContent = (vl*100).toFixed(1)+'% of visits';
+    $('c_c').textContent = Math.round(lc*100)+'% of leads';
+    $('c_e').textContent = Math.round(ce*100)+'% of consults · ' + (isFinite(actualCPA)? money(actualCPA)+' per enrolment' : '—');
+
+    // funnel widths (perceptual taper)
+    function w(count){ var r = visits>0 ? count/visits : 0; return Math.max(13, Math.pow(r,0.35)*100); }
+    $('bar_v').style.width = '100%';
+    $('bar_l').style.width = w(leads).toFixed(1)+'%';
+    $('bar_c').style.width = w(consults).toFixed(1)+'%';
+    $('bar_e').style.width = w(enrol).toFixed(1)+'%';
+
+    // verdict
+    var badge=$('vbadge'), line=$('vline');
+    if(isFinite(actualCPA) && actualCPA <= cac){
+      badge.className='vbadge ok';
+      badge.textContent='Sustainable';
+      line.innerHTML = 'At these settings the funnel delivers <b>'+(enrol>=10?Math.round(enrol):enrol.toFixed(1))+' enrolments/month</b> at <b>'+money(actualCPA)+'</b> each — under the <b>'+money(cac)+'</b> ceiling. The maths works.';
+    } else if(isFinite(actualCPA)){
+      badge.className='vbadge no';
+      badge.textContent='Over ceiling';
+      var gap = actualCPA - cac;
+      line.innerHTML = 'Cost per enrolment is <b>'+money(actualCPA)+'</b> — <b>'+money(gap)+' above</b> the sustainable ceiling of <b>'+money(cac)+'</b>. Tighten the funnel, lower CPC, or lean harder on referral / partnerships.';
+    } else {
+      badge.className='vbadge no'; badge.textContent='No enrolments';
+      line.innerHTML = 'These settings produce no enrolments. Improve the conversion rates or budget.';
+    }
+  }
+  ids.forEach(function(i){ el[i].addEventListener('input', calc); });
+  calc();
+
+  // ---- checklist counter ----
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#checklist input'));
+  var clc = document.getElementById('clcount');
+  function updateCount(){
+    var done = boxes.filter(function(b){return b.checked;}).length;
+    clc.textContent = done + ' of ' + boxes.length + ' complete';
+    if(done===boxes.length) clc.textContent += ' \u2014 ready to brief the team';
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', updateCount); });
+  updateCount();
+})();
+</script>
+</body>
+</html>
